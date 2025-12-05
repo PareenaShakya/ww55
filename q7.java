@@ -1,0 +1,47 @@
+import java.util.Scanner;
+
+/**
+ * Write a description of class q7 here.
+ *
+ * @author (your name)
+ * @version (a version number or a date)
+ */
+public class q7
+{
+    public static void main(String[] args)
+    {
+        Scanner scanner = new Scanner(System.in);
+        String again = "yes"; 
+        while (again.equalsIgnoreCase("yes")) {
+            double num1, num2;
+            System.out.print("Enter first number: ");
+            num1 = scanner.nextDouble();
+            System.out.print("Enter second number: ");
+            num2 = scanner.nextDouble();
+            System.out.print("Enter an operator (+, -, *, /): ");
+            char operator = scanner.next().charAt(0);
+            double output;
+            switch (operator) {
+                case '+':
+                    output = num1 + num2;
+                    break;
+                case '-':
+                    output = num1 - num2;
+                    break;
+                case '*':
+                    output = num1 * num2;
+                    break;
+                case '/':
+                    output = num1 / num2;
+                    break;
+                default:
+                    System.out.println("You have entered wrong operator");
+                    return; 
+            }
+            System.out.println(num1 + " " + operator + " " + num2 + " = " + output);
+            System.out.print("Do you want to continue? (yes/no): ");
+            again = scanner.next();
+        }
+        System.out.println("Calculator stopped.");
+    }
+}
